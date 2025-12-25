@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sinop Parasının Tarihi</title>
+
+<style>
+    body{margin:0;font-family:Arial;background:#fff6cc;text-align:center;padding:30px;}
+    h1{font-size:32px;margin-bottom:40px;}
+    .button{display:inline-block;background:#e0b300;padding:14px 24px;border-radius:10px;color:#fff;font-size:20px;cursor:pointer;font-weight:bold;margin:10px;}
+    #icerik{display:none;margin-top:30px;}
+    #icerik img{width:300px;border-radius:10px;margin-bottom:10px;}
+    .resim-isim{font-weight:bold;margin-bottom:20px;font-size:18px;}
+    #geri{margin-top:20px;padding:10px 18px;background:#444;color:white;border-radius:8px;cursor:pointer;display:inline-block;}
+    #donemYazi{max-width:650px;margin:auto;line-height:1.6;font-size:18px;}
+    .musicButtons{margin-top:20px;}
+</style>
+</head>
+<body>
+
+<h1>Sinop Parasının Tarihi</h1>
+
+<!-- 🔊 MÜZİK SİSTEMİ -->
+<iframe src="a.mp3" loop id="x" allow="autoplay" style="display:none"></iframe> 
+<audio id="y" autoplay loop>
+<source src="a.mp3" type="audio/mpeg">
+</audio>
+
+<div class="musicButtons">
+<button onclick="playMusic()">▶ Müzik Aç</button>
+<button onclick="pauseMusic()">⏸ Müzik Durdur</button>
+</div>
+
+<!-- DÖNEM MENÜSÜ -->
+<div class="button" onclick="goster(1)">1. Dönem</div>
+<div class="button" onclick="goster(2)">2. Dönem</div>
+<div class="button" onclick="goster(3)">3. Dönem</div>
+
+<!-- İÇERİK ALANI -->
+<div id="icerik">
+    <img id="donemResim" src="">
+    <div class="resim-isim" id="resimIsmi"></div>
+    <p id="donemYazi"></p>
+    <div id="geri" onclick="geriDon()">Geri</div>
+</div>
+
+<script>
+/* MÜZİK BUTONLARI */
+function playMusic(){ y.play(); }
+function pauseMusic(){ x.setAttribute("src",""); y.pause(); }
+
+/* 📌 DÖNEM BİLGİLERİ (SANA GÖRE DÜZENLENDİ) */
+const donemBilgi = {
+    1:{
+        resim:"sinop_antika_1.png",
+        isim:"1. Dönem Sinop Parası",
+        yazi:"1. dönem Sinop parası M.Ö. 4. yüzyıla tarihlenmektedir. Paranın ön yüzünde profilden bir erkek başı kabartması bulunur. Bu figür dönemin yönetici veya etkili devlet adamını simgeler. Kenarı çevreleyen yazılar otoriteyi temsil eder. Arka yüzünde çelenk/taç motifine benzeyen yuvarlak bir şekil bulunur ve bu sembol çoğunlukla güç, zafer ve refah ile ilişkilidir. Bronz yapısı zamanla oksitlenmiş olup yeşilimsi patina tabakası antik yapıyı gösterir. Bu dönem paraları yoğun şekilde günlük ticarette kullanılmıştır."
+    },
+    2:{
+        resim:"sinop_antika_2.png",
+        isim:"2. Dönem Sinop Parası",
+        yazi:"2. dönem sikkeleri M.Ö. 3. yüzyıla ait olup hem ön hem arka yüzünde portre figürü taşıyan daha gelişmiş tasarımlara sahiptir. Ön yüzde sağ profilden erkek portresi, arka yüzde ince işçilikle hazırlanmış kadın portresi bulunur. Saç örgüsü ve yüz hatlarındaki detaylar dönemin sanat anlayışının geliştiğini gösterir. Kenardaki yazı bantları hükümdarlık isimleri ve otoriteyi belirtir. Bronzdan üretilmiş olan bu paralar geniş kullanım görmüş ve ticarette değer taşımıştır."
+    },
+    3:{
+        resim:"sinop_antika_3.png",
+        isim:"3. Dönem Sinop Parası",
+        yazi:"3. dönem bronz Sinop sikkesinde ön ve arka yüzde figürlü tasarım devam eder ancak arka yüzde yer alan kadın portresi daha belirgindir. Saç örgüsü ve yüz hatlarındaki detaylar gelişmiş işçilik gösterir. Ön yüzde erkek portresi daha yıpranmış olsa da formu seçilebilmektedir. Yazı kuşağı devlet otoritesini simgeler. Oksitlenmiş yüzey, paranın uzun süre dolaşımda kaldığını kanıtlar. Bu dönem paraları hem ekonomik hem sanatsal açıdan önemlidir."
+    }
+};
+
+/* GÖSTER - GERİ DÖN FONKSİYONLARI */
+function goster(donem){
+    document.getElementById("donemResim").src = donemBilgi[donem].resim;
+    document.getElementById("resimIsmi").innerText = donemBilgi[donem].isim;
+    document.getElementById("donemYazi").innerText = donemBilgi[donem].yazi;
+
+    document.querySelectorAll(".button").forEach(b=>b.style.display="none");
+    document.getElementById("icerik").style.display="block";
+}
+
+function geriDon(){
+    document.getElementById("icerik").style.display="none";
+    document.querySelectorAll(".button").forEach(b=>b.style.display="inline-block");
+}
+</script>
+
+</body>
+</html>
